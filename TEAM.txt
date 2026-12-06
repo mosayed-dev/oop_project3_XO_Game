@@ -1,0 +1,24 @@
+// File with team details and who did which part of the code
+SECTION:       S17
+
+ZIP_FILE:      CS213_A2_Part2_S17_20240500_20250400_20242040_20243021.zip
+
+ID1:           20250400
+NAME1:         Ali Adel Mohamed Nabil
+FILES1:        game 7,game 8
+
+ID2:           20243021
+NAME2:         Ahmat Khalid Mahamat Tahir
+FILES2:        game 5,game 6
+
+ID3:           20242040
+NAME3:         Islam Ahmed Mohsen Ahmed
+FILES3:        game 3,game 4
+
+ID4:           20240500
+NAME4:         Mohamed Sayed Mohamed
+FILES4:        game 1,game 2
+
+GITHUB:        https://github.com/...
+VIDEO_DESIGN:  https://youtube.com/...
+VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
