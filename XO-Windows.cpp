@@ -117,6 +117,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 
     return DefWindowProcA(hwnd, msg, wParam, lParam);
 }
+// g++ -std=c++17 XO-Windows.cpp XO_Game.cpp -mwindows -o xo_gui.exe
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
     WNDCLASSA wc = {};
