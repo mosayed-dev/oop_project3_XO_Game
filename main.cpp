@@ -1,6 +1,7 @@
 #include "include/BoardGame_Framework.h"
 #include "include/XO_Game.h"
 #include "include/Numerical.h"
+#include "include/Memory.h"
 #include <iostream>
 #include <limits>
 
@@ -20,6 +21,14 @@ void play_numerical(){
     bgf::GameEngine<int> game(board, players, ui);
     game.run();
 }
+void play_memory() {
+    auto ui = std::make_shared<MemoryConsoleUI>();
+    auto board = std::make_shared<MemoryBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 // g++ -std=c++17 -Wall main.cpp -Iinclude src/*.cpp -o xo_app
 // to run the game
 
@@ -30,6 +39,7 @@ int main() {
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
             << "9. Numerical Tic-Tac-Toe (3x3)\n"
+            << "13. Memory Tic-Tac-Toe (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -48,6 +58,9 @@ int main() {
             break;
         case 9:
             play_numerical();
+            break;
+        case 13:
+            play_memory();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
