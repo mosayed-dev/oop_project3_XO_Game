@@ -12,10 +12,8 @@ class InfinityBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
 
-    // نحفظ ترتيب الحركات، الاول هو الاقدم
     std::vector<std::pair<int, int>> order;
 
-    // نفحص اذا الرمز هذا سوى 3 في صف او عمود او قطر
     bool has_three(char s) const;
 
 public:
