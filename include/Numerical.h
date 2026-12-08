@@ -7,15 +7,10 @@
 #include <optional>
 #include <string>
 #include <vector>
-#include <algorithm> // Required for std::binary_search
-
-
-// std::vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9};
-
 
 class NumericalBoard : public bgf::Board<int> {
 private:
-    static constexpr int BLANK = '0';
+    static constexpr int BLANK = 0;
     std::array<bool, 10> used_numbers{}; // tracks numbers 1..9
 
     bool is_valid_number_for_symbol(int num, int parity_code) const;

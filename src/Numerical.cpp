@@ -34,7 +34,6 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move) {
     if (move.has_origin()) {
         parity_code = move.get_origin()->second;
     } else {
-        // Fallback if called with parity encoded in origin absent: infer from current turn count
         parity_code = (n_moves % 2 == 0) ? 1 : 2;
     }
 
