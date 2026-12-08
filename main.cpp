@@ -58,6 +58,7 @@ int main() {
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
             << "9. Numerical Tic-Tac-Toe (3x3)\n"
+            << "10. Obstacles Tic-Tac-Toe (6x6)\n"
             << "11. Infinity Tic-Tac-Toe (3x3)\n"
             << "13. Memory Tic-Tac-Toe (3x3)\n"
             << "0. Exit\n"
@@ -78,6 +79,9 @@ int main() {
             break;
         case 9:
             play_numerical();
+            break;
+        case 10:
+            play_obstacles();
             break;
         case 13:
             play_memory();
