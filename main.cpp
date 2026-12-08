@@ -3,6 +3,7 @@
 #include "include/Numerical.h"
 #include "include/Memory.h"
 #include "include/Infinity_Game.h"
+#include "include/Obstacles_Game.h"
 #include <iostream>
 #include <limits>
 
@@ -38,6 +39,15 @@ void play_infinity() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
+void play_obstacles() {
+    auto ui = std::make_shared<ObstaclesConsoleUI>();
+    auto board = std::make_shared<ObstaclesBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 // g++ -std=c++17 -Wall main.cpp -Iinclude src/*.cpp -o xo_app
 // to run the game
 
