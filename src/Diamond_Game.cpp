@@ -13,7 +13,7 @@ DiamondBoard::DiamondBoard() : bgf::Board<char>(5, 5, '.') {
     }
 }
 
-// مركز اللوحة (2, 2) والخانة جوه المعيّن لو بعدها عنه 2 أو أقل
+// مركز اللوحة (2, 2) والخانة جوه المعين لو بعدها عنه 2 او اقل
 bool DiamondBoard::is_inside(int r, int c) const {
     return std::abs(r - 2) + std::abs(c - 2) <= 2;
 }
@@ -26,7 +26,7 @@ bool DiamondBoard::update_board(const bgf::Move<char>& move) {
     if (!in_bounds(r, c)) {
         return false;
     }
-    // نرفض لو الخانة مقفولة أو مليانة
+    // نرفض لو الخانة مقفولة او مليانة
     if (board[r][c] != '.') {
         return false;
     }
@@ -38,7 +38,7 @@ bool DiamondBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-// نعدّ العلامات ورا بعض في اتجاه واحد، بداية من آخر حركة
+// نعد العلامات ورا بعض في اتجاه واحد بداية من اخر حركة
 int DiamondBoard::count_line(int dr, int dc, char s) const {
     int count = 1;
 
@@ -66,14 +66,14 @@ int DiamondBoard::count_line(int dr, int dc, char s) const {
 bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
-    // لازم آخر حركة تكون بتاعة اللاعب ده
+    // لازم اخر حركة تكون حقت اللاعب ده
     if (last_row == -1 || board[last_row][last_col] != s) {
         return false;
     }
 
     int counts[4];
-    counts[0] = count_line(0, 1, s);   // أفقي
-    counts[1] = count_line(1, 0, s);   // رأسي
+    counts[0] = count_line(0, 1, s);   // افقي
+    counts[1] = count_line(1, 0, s);   // راسي
     counts[2] = count_line(1, 1, s);   // قطر
     counts[3] = count_line(1, -1, s);  // القطر التاني
 
@@ -84,7 +84,7 @@ bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
         if (counts[i] >= 4) fours++;
     }
 
-    // اتجاه فيه 4، ومعاه اتجاه تاني فيه 3 على الأقل
+    // اتجاه فيه 4 ومعاه اتجاه تاني فيه 3 على الاقل
     return fours >= 1 && threes >= 2;
 }
 
@@ -93,7 +93,7 @@ bool DiamondBoard::is_draw(const bgf::Player<char>& player) const {
     return n_moves == 13 && !is_win(player);
 }
 
-// كل الخانات الفاضية، عشان اللاعب العشوائي
+// كل الخانات الفاضيةعشان اللاعب العشوائي
 std::vector<bgf::Move<char>> DiamondBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
     for (int r = 0; r < 5; r++) {
@@ -114,7 +114,7 @@ DiamondConsoleUI::create_player(std::string label, char symbol) {
     if (type == bgf::PlayerType::HUMAN) {
         return std::make_shared<bgf::Player<char>>(name, symbol, type);
     }
-    // مفيش Smart AI، فأي اختيار تاني يبقى لاعب عشوائي
+    // فاي اختيار تاني يبقى لاعب عشوائي
     return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
 }
 
@@ -133,7 +133,7 @@ DiamondConsoleUI::get_human_move(const bgf::Player<char>& player) {
         return bgf::Move<char>(r, c, player.get_symbol());
     }
 
-    // لو كتب حاجة مش رقم، نمسحها ونطلب تاني
+    // لو انكتبت حاجةغيرالارقام نمسحها ونطلب تاني
     std::cin.clear();
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     return std::nullopt;
