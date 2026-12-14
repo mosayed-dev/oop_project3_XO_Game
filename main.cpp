@@ -4,6 +4,8 @@
 #include "include/Memory.h"
 #include "include/Infinity_Game.h"
 #include "include/Obstacles_Game.h"
+#include "include/SUS_game.h"
+#include "include/FourRaw.h"
 #include <iostream>
 #include <limits>
 
@@ -47,6 +49,22 @@ void play_obstacles() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_sus() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_four_in_a_row() {
+    auto ui = std::make_shared<FourRawConsoleUI>();
+    auto board = std::make_shared<FourRawBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 // g++ -std=c++17 -Wall main.cpp -Iinclude src/*.cpp -o xo_app
 // to run the game
@@ -56,7 +74,9 @@ int main() {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
+            << "-1. Classic X-O (3x3)\n"
+            << "1. SUS Game (3x3)\n"
+            << "2. Four-in-a-row (6x7)\n"
             << "9. Numerical Tic-Tac-Toe (3x3)\n"
             << "10. Obstacles Tic-Tac-Toe (6x6)\n"
             << "11. Infinity Tic-Tac-Toe (3x3)\n"
@@ -74,8 +94,14 @@ int main() {
         if (choice == 0) break;
 
         switch (choice) {
-        case 1:
+        case -1:
             play_xo();
+            break;
+        case 1:
+            play_sus();
+            break;
+        case 2:
+            play_four_in_a_row();
             break;
         case 9:
             play_numerical();
