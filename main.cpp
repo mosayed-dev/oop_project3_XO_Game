@@ -8,6 +8,8 @@
 #include "include/FourRaw.h"
 #include "include/Misere_Game.h"
 #include "include/Diamond_Game.h"
+#include "include/FourByFour.h"
+#include "include/Pyramid.h"
 #include <iostream>
 #include <limits>
 
@@ -68,10 +70,24 @@ void play_Diamond() {
 }
 
 // 7. 4x4 Tic-Tac-Toe game
+void play_four_by_four() {
+    auto ui = std::make_shared<FourByFourConsoleUI>();
+    auto board = std::make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 // 8. Pyramid Tic-Tac-Toe game
+void play_pyramid() {
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 // 9. Numerical Tic-Tac-Toe (Group)
 void play_numerical(){
@@ -128,6 +144,8 @@ int main() {
             << "2. Four-in-a-row (6x7)\n"
             << "5. Misere Tic Tac Toe (3x3)\n"
             << "6. Diamond Tic-Tac-Toe (5x5)\n"
+            << "7. 4x4 Tic-Tac-Toe (4x4)\n"
+            << "8. Pyramid Tic-Tac-Toe (3x5)\n"
             << "9. Numerical Tic-Tac-Toe (3x3)\n"
             << "10. Obstacles Tic-Tac-Toe (6x6)\n"
             << "11. Infinity Tic-Tac-Toe (3x3)\n"
@@ -159,6 +177,12 @@ int main() {
             break;
         case 6:
             play_Diamond();
+            break;
+        case 7:
+            play_four_by_four();
+            break;
+        case 8:
+            play_pyramid();
             break;
         case 9:
             play_numerical();
