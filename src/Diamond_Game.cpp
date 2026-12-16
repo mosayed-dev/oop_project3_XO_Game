@@ -3,19 +3,7 @@
 
 // لوحة 5×5 النقطة معناها خانة فاضية
 DiamondBoard::DiamondBoard() : bgf::Board<char>(5, 5, '.') {
-    for (int r = 0; r < 5; r++) {
-        for (int c = 0; c < 5; c++) {
-            // الخانة اللي برا المعيّن نقفلها
-            if (!is_inside(r, c)) {
-                board[r][c] = '#';
-            }
-        }
-    }
-}
 
-// مركز اللوحة (2, 2) والخانة جوه المعين لو بعدها عنه 2 او اقل
-bool DiamondBoard::is_inside(int r, int c) const {
-    return std::abs(r - 2) + std::abs(c - 2) <= 2;
 }
 
 bool DiamondBoard::update_board(const bgf::Move<char>& move) {
@@ -26,7 +14,8 @@ bool DiamondBoard::update_board(const bgf::Move<char>& move) {
     if (!in_bounds(r, c)) {
         return false;
     }
-    // نرفض لو الخانة مقفولة او مليانة
+
+    // نرفض لو الخانة مليانة
     if (board[r][c] != '.') {
         return false;
     }
@@ -35,6 +24,7 @@ bool DiamondBoard::update_board(const bgf::Move<char>& move) {
     last_row = r;
     last_col = c;
     n_moves++;
+
     return true;
 }
 
@@ -45,6 +35,7 @@ int DiamondBoard::count_line(int dr, int dc, char s) const {
     // ناحية قدام
     int r = last_row + dr;
     int c = last_col + dc;
+
     while (in_bounds(r, c) && board[r][c] == s) {
         count++;
         r += dr;
@@ -54,6 +45,7 @@ int DiamondBoard::count_line(int dr, int dc, char s) const {
     // ناحية ورا
     r = last_row - dr;
     c = last_col - dc;
+
     while (in_bounds(r, c) && board[r][c] == s) {
         count++;
         r -= dr;
@@ -72,6 +64,7 @@ bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
     }
 
     int counts[4];
+
     counts[0] = count_line(0, 1, s);   // افقي
     counts[1] = count_line(1, 0, s);   // راسي
     counts[2] = count_line(1, 1, s);   // قطر
@@ -79,6 +72,7 @@ bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
 
     int threes = 0;
     int fours = 0;
+
     for (int i = 0; i < 4; i++) {
         if (counts[i] >= 3) threes++;
         if (counts[i] >= 4) fours++;
@@ -88,14 +82,15 @@ bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
     return fours >= 1 && threes >= 2;
 }
 
-// تعادل لو الـ13 خانة اتملت من غير فوز
+// تعادل لو الـ25 خانة اتملت من غير فوز
 bool DiamondBoard::is_draw(const bgf::Player<char>& player) const {
-    return n_moves == 13 && !is_win(player);
+    return n_moves == 25 && !is_win(player);
 }
 
-// كل الخانات الفاضيةعشان اللاعب العشوائي
+// كل الخانات الفاضية عشان اللاعب العشوائي
 std::vector<bgf::Move<char>> DiamondBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
+
     for (int r = 0; r < 5; r++) {
         for (int c = 0; c < 5; c++) {
             if (board[r][c] == '.') {
@@ -103,6 +98,7 @@ std::vector<bgf::Move<char>> DiamondBoard::get_valid_moves(char symbol) const {
             }
         }
     }
+
     return moves;
 }
 
@@ -114,13 +110,22 @@ DiamondConsoleUI::create_player(std::string label, char symbol) {
     if (type == bgf::PlayerType::HUMAN) {
         return std::make_shared<bgf::Player<char>>(name, symbol, type);
     }
+
+    // لو اختار Smart AI يتم استخدام اللاعب العشوائي لعدم تنفيذ AI حاليا
+    if (type == bgf::PlayerType::AI) {
+        std::cout << "Smart AI is not implemented yet. Using Random Computer instead.\n";
+    }
+
     // فاي اختيار تاني يبقى لاعب عشوائي
     return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> DiamondConsoleUI::setup_players() {
-    return { create_player("Player 1 (X)", 'X'),
-             create_player("Player 2 (O)", 'O') };
+std::array<std::shared_ptr<bgf::Player<char>>, 2>
+DiamondConsoleUI::setup_players() {
+    return {
+        create_player("Player 1 (X)", 'X'),
+        create_player("Player 2 (O)", 'O')
+    };
 }
 
 std::optional<bgf::Move<char>>
@@ -129,12 +134,14 @@ DiamondConsoleUI::get_human_move(const bgf::Player<char>& player) {
               << "), enter row and column (0-4): ";
 
     int r, c;
+
     if (std::cin >> r >> c) {
         return bgf::Move<char>(r, c, player.get_symbol());
     }
 
-    // لو انكتبت حاجةغيرالارقام نمسحها ونطلب تاني
+    // لو انكتبت حاجة غير الارقام نمسحها ونطلب تاني
     std::cin.clear();
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
     return std::nullopt;
 }
