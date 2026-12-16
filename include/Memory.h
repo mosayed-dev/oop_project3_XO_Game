@@ -31,3 +31,11 @@ public:
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 };
+class MemoryAIPlayer : public bgf::Player<char> {
+private:
+    int minimax(bgf::Board<char>& board, int depth, bool is_max, char ai_sym, char opp_sym);
+
+public:
+    MemoryAIPlayer(std::string name, char symbol);
+    std::optional<bgf::Move<char>> choose_move() override;
+};
