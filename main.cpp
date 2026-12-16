@@ -1,17 +1,28 @@
-#include "include/BoardGame_Framework.h"
-#include "include/XO_Game.h"
-#include "include/Numerical.h"
-#include "include/Memory.h"
-#include "include/Infinity_Game.h"
-#include "include/Obstacles_Game.h"
-#include "include/SUS_game.h"
-#include "include/FourRaw.h"
-#include "include/Misere_Game.h"
-#include "include/Diamond_Game.h"
-#include "include/FourByFour.h"
-#include "include/Pyramid.h"
 #include <iostream>
 #include <limits>
+#include "include/BoardGame_Framework.h"
+#include "include/XO_Game.h"
+
+// Individual Games
+#include "include/SUS_game.h"
+#include "include/FourRaw.h"
+
+#include "include/FiveByFive.h"
+#include "include/WordGame.h"
+
+#include "include/Misere_Game.h"
+#include "include/Diamond_Game.h"
+
+#include "include/FourByFour.h"
+#include "include/Pyramid.h"
+
+// Group Games
+#include "include/Numerical.h"
+#include "include/Obstacles_Game.h"
+#include "include/Infinity_Game.h"
+
+#include "include/Memory.h"
+
 
 // -1 classical xo game
 void play_xo() {
@@ -44,10 +55,24 @@ void play_four_in_a_row() {
 }
 
 // 3. 5x5 Tic Tac Toe game
+void play_five_by_five() {
+    auto ui = std::make_shared<FiveByFiveConsoleUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 // 4. Word Tic-tac-toe game
+void play_word() {
+    auto ui = std::make_shared<WordConsoleUI>();
+    auto board = std::make_shared<WordBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 // 5. Misère Tic Tac Toe game
 void play_Misere() {
@@ -142,6 +167,8 @@ int main() {
             << "-1. Classic X-O (3x3)\n"
             << "1. SUS Game (3x3)\n"
             << "2. Four-in-a-row (6x7)\n"
+            << "3. 5x5 Tic Tac Toe (5x5)\n"
+            << "4. Word Tic-tac-toe (3x3)\n"
             << "5. Misere Tic Tac Toe (3x3)\n"
             << "6. Diamond Tic-Tac-Toe (5x5)\n"
             << "7. 4x4 Tic-Tac-Toe (4x4)\n"
@@ -171,6 +198,12 @@ int main() {
             break;
         case 2:
             play_four_in_a_row();
+            break;
+        case 3:
+            play_five_by_five();
+            break;
+        case 4:
+            play_word();
             break;
         case 5:
             play_Misere();
