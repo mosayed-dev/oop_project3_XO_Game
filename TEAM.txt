@@ -1,7 +1,7 @@
 // File with team details and who did which part of the code
 SECTION:       S17
 
-ZIP_FILE:      CS213_A3_Part1_S17_20240500_20250400_20242040_20243021.zip
+ZIP_FILE:      CS213_A3_Part2_S17_20240500_20250400_20242040_20243021.zip
 
 ID1:           20250400
 NAME1:         Ali Adel Mohamed Nabil
@@ -20,5 +20,4 @@ NAME4:         Mohamed Sayed Mohamed
 FILES4:        game 1,game 2,game 9
 
 GITHUB:        https://github.com/mosayed-dev/oop_project3_XO_Game
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
+VIDEO:  https://drive.google.com/drive/folders/1QrEQ-2HP9si0ywCirHxV5KCFOAYQ57QR?usp=drive_link
