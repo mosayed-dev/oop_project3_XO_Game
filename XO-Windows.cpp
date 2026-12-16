@@ -98,7 +98,7 @@ HWND g_letterLbl = nullptr;
 HWND g_letterEdit = nullptr;
 HWND g_numLbl = nullptr;
 HWND g_numBtns[10] = {};
-HWND g_cells[6][7] = {};
+HWND g_cells[7][7] = {};
 
 HBRUSH g_hBrushBg = nullptr;
 HBRUSH g_hBrushPanel = nullptr;
@@ -111,7 +111,7 @@ std::vector<GameInfo> g_games;
 GameInfo g_currentGame;
 int g_rows = 3;
 int g_cols = 3;
-RECT g_cellRects[6][7] = {};
+RECT g_cellRects[7][7] = {};
 
 std::unique_ptr<bgf::GameEngine<char>> g_charEngine;
 std::unique_ptr<bgf::GameEngine<int>> g_intEngine;
@@ -170,13 +170,13 @@ std::vector<GameInfo> BuildGameList() {
         {GameKind::FIVE_BY_FIVE,  "3. 5x5 Tic-Tac-Toe (5x5)",     false, false, "Player X", "Player O"},
         {GameKind::WORD_GAME,     "4. Word Tic-Tac-Toe (3x3)",    false, false, "Player 1", "Player 2"},
         {GameKind::MISERE,        "5. Misere Tic-Tac-Toe (3x3)",  false, false, "Player X", "Player O"},
-        {GameKind::DIAMOND,       "6. Diamond Tic-Tac-Toe (5x5)", false, false, "Player 1 (X)", "Player 2 (O)"},
-        {GameKind::FOUR_BY_FOUR,  "7. 4x4 Tic-Tac-Toe (4x4)",     false, false, "Player X", "Player O"},
-        {GameKind::PYRAMID,       "8. Pyramid Tic-Tac-Toe (3x5)", false, false, "Player X", "Player O"},
+        {GameKind::DIAMOND,       "6. Diamond Tic-Tac-Toe (7x7)", false, false, "Player 1 (X)", "Player 2 (O)"},
+        {GameKind::FOUR_BY_FOUR,  "7. 4x4 Tic-Tac-Toe (4x4)",     false, true,  "Player X", "Player O"},
+        {GameKind::PYRAMID,       "8. Pyramid Tic-Tac-Toe (3x5)", false, true,  "Player X", "Player O"},
         {GameKind::NUMERICAL,     "9. Numerical XO (3x3)",        true,  true,  "Player 1 (Odd)", "Player 2 (Even)"},
         {GameKind::OBSTACLES,     "10. Obstacles XO (6x6)",       false, false, "Player X", "Player O"},
         {GameKind::INFINITY_GAME, "11. Infinity XO (3x3)",        false, false, "Player X", "Player O"},
-        {GameKind::MEMORY_GAME,   "13. Memory XO (3x3)",          false, false, "Player X", "Player O"}
+        {GameKind::MEMORY_GAME,   "13. Memory XO (3x3)",          false, true,  "Player X", "Player O"}
     };
 }
 
@@ -195,6 +195,9 @@ std::shared_ptr<bgf::Player<char>> MakeCharPlayer(GameKind kind, const std::stri
         if (kind == GameKind::XO) return std::make_shared<XOMinimaxPlayer>(name, sym);
         if (kind == GameKind::SUS) return std::make_shared<SUSMinimaxPlayer>(name, sym);
         if (kind == GameKind::FOUR_IN_A_ROW) return std::make_shared<FourRawMinimaxPlayer>(name, sym);
+        if (kind == GameKind::FOUR_BY_FOUR) return std::make_shared<FourByFourAIPlayer>(name, sym);
+        if (kind == GameKind::PYRAMID) return std::make_shared<PyramidAIPlayer>(name, sym);
+        if (kind == GameKind::MEMORY_GAME) return std::make_shared<MemoryAIPlayer>(name, sym);
         return std::make_shared<bgf::RandomPlayer<char>>(name, sym);
     }
     return std::make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
@@ -299,7 +302,6 @@ void LayoutBoardGrid(int rows, int cols) {
     int cellW = std::max(S(24), (availW - (cols - 1) * cellGap) / cols);
     int cellH = std::max(S(24), (availH - (rows - 1) * cellGap) / rows);
 
-    // Keep square-ish proportions on normal sizes while filling available space
     int side = std::min(cellW, cellH);
     if (cols > 5 || rows > 5) {
         cellW = std::min(cellW, static_cast<int>(side * 1.15));
@@ -313,7 +315,7 @@ void LayoutBoardGrid(int rows, int cols) {
     int startX = (winW - totalW) / 2;
     int startY = topOffset;
 
-    for (int r = 0; r < 6; ++r) {
+    for (int r = 0; r < 7; ++r) {
         for (int c = 0; c < 7; ++c) {
             if (r < rows && c < cols) {
                 int x = startX + c * (cellW + cellGap);
@@ -526,7 +528,7 @@ void StartSelectedGame() {
             break;
         case GameKind::DIAMOND:
             board = std::make_shared<DiamondBoard>();
-            rows = 5; cols = 5;
+            rows = 7; cols = 7;
             SetWindowTextA(g_hintLbl, "Complete a line of 3 AND a line of 4 in different directions to win.");
             break;
         case GameKind::FOUR_BY_FOUR:
@@ -849,7 +851,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             0, 0, S(48), S(30), hwnd, (HMENU)ID_LETTER_EDIT, nullptr, nullptr);
         SendMessageA(g_letterEdit, EM_SETLIMITTEXT, 1, 0);
 
-        for (int r = 0; r < 6; ++r) {
+        for (int r = 0; r < 7; ++r) {
             for (int c = 0; c < 7; ++c) {
                 int id = ID_CELL_BASE + r * 10 + c;
                 g_cells[r][c] = CreateWindowA("BUTTON", " ",
@@ -951,7 +953,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             return 0;
         }
 
-        if (id >= ID_CELL_BASE && id < ID_CELL_BASE + 60) {
+        if (id >= ID_CELL_BASE && id < ID_CELL_BASE + 70) {
             int idx = id - ID_CELL_BASE;
             HandleCellClick(idx / 10, idx % 10);
             return 0;
