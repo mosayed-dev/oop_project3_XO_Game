@@ -3,14 +3,7 @@
 
 // لوحة 5×5 النقطة معناها خانة فاضية
 DiamondBoard::DiamondBoard() : bgf::Board<char>(5, 5, '.') {
-    for (int r = 0; r < 5; r++) {
-        for (int c = 0; c < 5; c++) {
-            // الخانة اللي برا المعيّن نقفلها
-            if (!is_inside(r, c)) {
-                board[r][c] = '#';
-            }
-        }
-    }
+    
 }
 
 // مركز اللوحة (2, 2) والخانة جوه المعين لو بعدها عنه 2 او اقل
@@ -20,10 +13,11 @@ bool DiamondBoard::is_inside(int r, int c) const {
 
 bool DiamondBoard::update_board(const bgf::Move<char>& move) {
     int r = move.get_x();
-    int c = move.get_y();
+        int c = move.get_y();
 
     // نرفض لو برا اللوحة
     if (!in_bounds(r, c)) {
+    
         return false;
     }
     // نرفض لو الخانة مقفولة او مليانة
@@ -88,9 +82,9 @@ bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
     return fours >= 1 && threes >= 2;
 }
 
-// تعادل لو الـ13 خانة اتملت من غير فوز
+// تعادل لو ال25 خانة اتملت من غير فوز
 bool DiamondBoard::is_draw(const bgf::Player<char>& player) const {
-    return n_moves == 13 && !is_win(player);
+    return n_moves == 25 && !is_win(player);
 }
 
 // كل الخانات الفاضيةعشان اللاعب العشوائي
